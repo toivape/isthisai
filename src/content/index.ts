@@ -44,18 +44,18 @@ const BASE_STYLE = `
   :host { all: initial; }
   .isthisai-badge {
     position: fixed; z-index: 2147483647;
-    background: #7c3aed; color: #fff;
+    background: #e11d48; color: #fff;
     font: 700 12px/1 system-ui, sans-serif;
     padding: 3px 5px; border-radius: 4px; cursor: pointer;
   }
   .isthisai-badge:focus-visible {
     outline: 2px solid #fff; outline-offset: 2px;
-    box-shadow: 0 0 0 4px #7c3aed;
+    box-shadow: 0 0 0 4px #e11d48;
   }
   .isthisai-spinner {
     position: fixed; z-index: 2147483647;
     box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.7); border-top-color: #7c3aed;
+    border: 2px solid rgba(255, 255, 255, 0.7); border-top-color: #e11d48;
     background: rgba(0, 0, 0, 0.3);
     animation: isthisai-spin 0.8s linear infinite;
   }
