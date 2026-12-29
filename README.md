@@ -61,7 +61,7 @@ npm test           # Vitest unit tests (no network; test/live/ excluded)
 npm run test:live  # opt-in: hits the real OpenAI API, reads OPENAI_API_KEY from the environment
 ```
 
-CI runs `lint`, `typecheck`, `test` and `build` on every pull request and on pushes to `main`.
+CI runs `lint`, `typecheck`, `test` and `build` on every pull request and on pushes to `main` that change code, manifest, locales, tests or workflows; documentation-only changes (`**/*.md`, `.gitignore`) skip CI. The mutation job is skipped on docs-only changes too.
 
 ### Package the release zip
 
