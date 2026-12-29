@@ -48,6 +48,10 @@ const BASE_STYLE = `
     font: 700 12px/1 system-ui, sans-serif;
     padding: 3px 5px; border-radius: 4px; cursor: pointer;
   }
+  .isthisai-badge:focus-visible {
+    outline: 2px solid #fff; outline-offset: 2px;
+    box-shadow: 0 0 0 4px #7c3aed;
+  }
   .isthisai-spinner {
     position: fixed; z-index: 2147483647;
     box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%;
@@ -218,13 +222,25 @@ function createShell(): ContentShell {
     badge.className = "isthisai-badge";
     badge.textContent = "TÄ";
     badge.title = message("badge_tooltip");
+    badge.setAttribute("role", "button");
+    badge.tabIndex = 0;
+    badge.setAttribute("aria-label", badge.title);
     // Which check put this badge here, so a later update of the same check can
     // refresh it even when its URL no longer matches anything (below).
     badge.dataset.isthisaiCheck = update.checkId;
-    badge.addEventListener("click", (event) => {
-      if (!event.isTrusted) return;
+    const openBadge = (): void => {
       closePopup();
       showResult(update);
+    };
+    badge.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      openBadge();
+    });
+    badge.addEventListener("keydown", (event) => {
+      if (!event.isTrusted) return;
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openBadge();
     });
     shadow.appendChild(badge);
     positionOverlay(badge, img);

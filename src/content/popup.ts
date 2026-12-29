@@ -28,6 +28,7 @@ export function createSpinner(): HTMLDivElement {
   const spinner = document.createElement("div");
   spinner.className = "isthisai-spinner";
   spinner.setAttribute("role", "status");
+  spinner.setAttribute("aria-label", message("popup_headline_checking"));
   return spinner;
 }
 
@@ -46,11 +47,16 @@ export function renderPopup(
   model: PopupModel,
   onOpenAi: (button: HTMLButtonElement) => void,
 ): PopupHandle {
+  const previousFocus = shadow.activeElement ?? document.activeElement;
   const overlay = document.createElement("div");
   overlay.className = "isthisai-popup";
+  overlay.setAttribute("role", "dialog");
+  overlay.tabIndex = -1;
 
   const headline = document.createElement("h1");
+  headline.id = "isthisai-popup-headline";
   headline.textContent = message(model.headlineKey);
+  overlay.setAttribute("aria-labelledby", headline.id);
   overlay.appendChild(headline);
 
   if (model.detailKey !== undefined) {
@@ -107,6 +113,7 @@ export function renderPopup(
   overlay.appendChild(caveat);
 
   shadow.appendChild(overlay);
+  overlay.focus({ preventScroll: true });
 
   const onKeyDown = (event: KeyboardEvent): void => {
     if (!event.isTrusted) return;
@@ -121,7 +128,11 @@ export function renderPopup(
   const close = (): void => {
     document.removeEventListener("keydown", onKeyDown, true);
     document.removeEventListener("mousedown", onOutside, true);
+    const active = shadow.activeElement;
     overlay.remove();
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected && active !== null && overlay.contains(active)) {
+      previousFocus.focus({ preventScroll: true });
+    }
   };
   document.addEventListener("keydown", onKeyDown, true);
   document.addEventListener("mousedown", onOutside, true);

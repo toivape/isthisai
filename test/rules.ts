@@ -12,7 +12,7 @@ export type PerFileRuleId =
   | "no-dynamic-import"
   | "no-ask-again";
 
-export type RuleId = PerFileRuleId | "locale-parity";
+export type RuleId = PerFileRuleId | "locale-parity" | "i18n-key-usage";
 
 export interface Violation {
   rule: RuleId;
@@ -271,6 +271,45 @@ export function ruleViolations(files: RepoFile[]): Violation[] {
   return files.flatMap((file) =>
     Object.values(RULES).flatMap((check) => check(file.path, file.content)),
   );
+}
+
+const I18N_SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs", ".html"]);
+const SOURCE_I18N_KEY_PATTERNS = [
+  /data-i18n="([a-z0-9_]+)"/g,
+  /\bmessage\(\s*["']([a-z0-9_]+)["']/g,
+];
+
+// Every literal i18n key used by source or HTML must resolve in both locales.
+// Dynamic keys (message(variable), template-built keys) are not matched here.
+export function i18nKeyUsage(files: RepoFile[]): Violation[] {
+  const keysOf = (path: string): Set<string> | null => {
+    const file = files.find((f) => f.path === path);
+    if (!file) return null;
+    try {
+      const parsed: unknown = JSON.parse(file.content);
+      return isObject(parsed) ? new Set(Object.keys(parsed)) : null;
+    } catch {
+      return null;
+    }
+  };
+  const en = keysOf("_locales/en/messages.json");
+  const fi = keysOf("_locales/fi/messages.json");
+  if (!en || !fi) return [violation("i18n-key-usage", "_locales", 0, "locale files unreadable")];
+  const violations: Violation[] = [];
+  for (const file of files) {
+    if (file.path.startsWith("_locales/")) continue;
+    if (!I18N_SOURCE_EXTENSIONS.has(extname(file.path).toLowerCase())) continue;
+    for (const pattern of SOURCE_I18N_KEY_PATTERNS) {
+      for (const match of file.content.matchAll(pattern)) {
+        const key = match[1];
+        if (key === undefined) continue;
+        if (!en.has(key) || !fi.has(key)) {
+          violations.push(violation("i18n-key-usage", file.path, 0, `key "${key}" missing from a locale`));
+        }
+      }
+    }
+  }
+  return violations;
 }
 
 export function localeParity(
