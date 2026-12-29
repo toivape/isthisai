@@ -22,13 +22,14 @@ v0.1.0 is distributed as a zip only (no Web Store listing).
 2. For an OpenAI check, save an API key in the extension's **options** page (toolbar icon or the extension card → details → extension options), then click **Check with OpenAI** in the popup.
    - Every upload opens a separate confirmation window showing what will be sent; **Cancel** or closing the window uploads nothing.
    - The OpenAI check detects only OpenAI's own signals (C2PA and SynthID).
-3. Results are cached for the browser session by image hash, so checking the same image twice does not upload it again.
+3. Results are cached for the browser session by image hash, so a second OpenAI check of the same image in one session normally reuses the stored result instead of uploading again. This is best-effort: an upload interrupted mid-flight, or a cache entry lost when the service worker restarts, can mean the image is sent again.
 
 ## Privacy and network
 
 - Local checks (C2PA and XMP) run entirely in the extension and never upload anything.
 - An image is sent to OpenAI only after you confirm it in the extension's confirmation window. That request goes to OpenAI's Content Provenance API (`https://api.openai.com/v1/content_provenance_checks`), which reports whether it detects OpenAI provenance signals. OpenAI states that uploaded content is not stored unless legally required and is not used to train models.
-- Checks are currently free but rate limits are strict; the confirmed request and the options page "Test key" button are the only OpenAI calls.
+- The options page's **Test key** button is a second upload path: it sends the bundled sample image (`sample.png`) to the same API to check whether the saved key works. It does not open the confirmation window — clicking **Test key** is the confirmation — and it never sends your own image or the image you checked.
+- Checks are currently free but rate limits are strict; those two upload paths (the confirmed image check and the Test key button) are the only OpenAI calls.
 - The API key is stored only in `chrome.storage.local` with access restricted to trusted extension contexts, is never shown again after saving, and is never sent to page scripts.
 - No analytics, tracking or other network requests. The extension fetches only the image you chose (its original bytes) and the OpenAI call you confirmed. C2PA remote manifest/OCSP fetches are disabled.
 
@@ -66,6 +67,7 @@ CI runs `lint`, `typecheck`, `test` and `build` on every pull request and on pus
 
 ```sh
 npm run build
+rm -f isthisai-0.1.0.zip
 (cd dist && zip -r ../isthisai-0.1.0.zip .)
 ```
 
