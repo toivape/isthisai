@@ -499,7 +499,7 @@ An AI signal **with** a caveat (TÄ, but the popup must qualify it):
 **M7. Packaging**
 - Production build, README (install from zip via Load unpacked, usage, privacy, limits: overlay images, hotlink-protected images, `file://` images need "Allow access to file URLs", compressed PNG XMP not read, OpenAI detects only OpenAI signals), version 0.1.0 zip. No store listing.
 - Accept: fresh-profile install works from the zip.
-- **Implemented 2026-12-29:** README expanded with install, usage, privacy/network, known limits (including the CDN-resized derivative caveat and compressed PNG XMP), development and packaging instructions; production build runs clean; release zip built from `dist/` as `isthisai-0.1.0.zip` (contents at zip root, `manifest.json` included). **Unverified in Brave:** §8 item 47 and the fresh-profile acceptance criterion.
+- **Implemented 2026-12-29:** README expanded with install, usage, privacy/network, known limits (including the CDN-resized derivative caveat and compressed PNG XMP), development and packaging instructions; production build runs clean; release zip built from `dist/` as `isthisai-0.1.0.zip` (contents at zip root, `manifest.json` included). **Verified in Brave 2026-12-29 (owner-run, not by the implementer):** §8 item 47 passed and the fresh-profile acceptance criterion is met — the zip unzips and loads via Load unpacked in a fresh profile, with the icon, name, options page and a local check working.
 
 ---
 
