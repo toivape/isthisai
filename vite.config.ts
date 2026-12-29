@@ -8,6 +8,7 @@ import type { Plugin } from "vite";
 const NON_BUNDLED_FILES = [
   resolve("manifest.json"),
   resolve("src/assets/sample.png"),
+  ...readdirSync("src/assets/icons").map((file) => resolve("src/assets/icons", file)),
   ...readdirSync("_locales").flatMap((localeDir) =>
     readdirSync(join("_locales", localeDir)).map((file) => resolve("_locales", localeDir, file)),
   ),
@@ -33,6 +34,7 @@ function copyExtensionFiles(): Plugin {
       // would let Vite inline a 1x1 PNG as a data URL, which is not what the
       // upload path wants (issue #10).
       cpSync("src/assets/sample.png", "dist/sample.png");
+      cpSync("src/assets/icons", "dist/icons", { recursive: true });
     },
   };
 }
