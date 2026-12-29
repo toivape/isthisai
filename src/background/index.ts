@@ -42,6 +42,11 @@ void chrome.contextMenus.removeAll(() => {
   });
 });
 
+// The toolbar icon opens the options page, where the API key is managed.
+chrome.action.onClicked.addListener(() => {
+  void chrome.runtime.openOptionsPage().catch(console.error);
+});
+
 // Restricted frames (chrome://, the Web Store, other extensions' pages)
 // cannot be injected; the result window shows the result there instead.
 const RESULT_WINDOW_KEY = "resultWindowId";

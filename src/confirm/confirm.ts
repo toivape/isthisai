@@ -22,6 +22,8 @@ if (search.get("view") === "result") {
   }
 } else {
   renderImageDetails(image);
+  // Cancel is the default action, so Enter in the window cannot upload by accident.
+  document.getElementById("cancel")?.focus();
 }
 
 // The image itself is never loaded here (PLAN §3: no extra request); the worker

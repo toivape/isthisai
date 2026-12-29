@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  max-width: 36rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input[type="password"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  margin: 4px 6px 4px 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+p {
+  margin: 8px 0;
+}
+
+:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}

@@ -11,6 +11,7 @@ applyI18n(document);
 // The decisions live in state.ts; this file only touches the DOM.
 
 const keyInput = document.getElementById("key") as HTMLInputElement | null;
+if (keyInput !== null) keyInput.placeholder = message("options_key_label_placeholder");
 const status = document.getElementById("status");
 const testResult = document.getElementById("test-result");
 const testButton = document.getElementById("test") as HTMLButtonElement | null;

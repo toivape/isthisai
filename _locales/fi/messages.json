@@ -36,7 +36,7 @@
     "message": "Testaa avain"
   },
   "options_test_note": {
-    "message": "Lähettää OpenAIlle yhden mukana tulevan esikuvakuvan, ei koskaan omaa kuvaasi eikä tarkistamaasi kuvaa. Tarkistukset ovat tällä hetkellä maksuttomia, mutta käyttörajoja sovelletaan tiukasti."
+    "message": "Lähettää OpenAIlle yhden mukana tulevan mallikuvan, ei koskaan omaa kuvaasi eikä tarkistamaasi kuvaa. Tarkistukset ovat tällä hetkellä maksuttomia, mutta käyttörajoja sovelletaan tiukasti."
   },
   "options_test_sending": {
     "message": "Testataan avainta…"
@@ -51,7 +51,7 @@
     "message": "API-avainta ei ole tallennettu, joten mitään ei lähetetty."
   },
   "error_openai_invalid_key": {
-    "message": "Tallennettua avainta ei voi käyttää pyynnön otsikkona. Tallenna se uudelleen."
+    "message": "Tallennettu avain ei kelpaa. Tallenna se uudelleen."
   },
   "error_openai_cancelled": {
     "message": "Lähetys peruutettiin."
@@ -72,7 +72,7 @@
     "message": "Pyyntö aikakatkaistiin."
   },
   "error_openai_http_400": {
-    "message": "OpenAI hylkäsi tiedoston (400). Se voi olla tuetusta poikkeava tai liian suuri."
+    "message": "OpenAI hylkäsi tiedoston (400). Tiedosto voi olla tuetusta poikkeavaa tyyppiä tai liian suuri."
   },
   "error_openai_http_401": {
     "message": "API-avain hylättiin (401). Tarkista avain ja tallenna se uudelleen."
@@ -137,6 +137,9 @@
   "popup_headline_ai_signal": {
     "message": "Tekoälyn merkki löytyi"
   },
+  "popup_headline_no_signal": {
+    "message": "Tekoälyn merkkiä ei löytynyt"
+  },
   "popup_caveat_no_signal": {
     "message": "Tekoälyn merkin puuttuminen ei todista, että kuva on ihmisen tekemä."
   },
@@ -160,9 +163,6 @@
   },
   "error_unsupported_type": {
     "message": "Tämän tyyppistä kuvaa ei tueta."
-  },
-  "popup_headline_no_signal": {
-    "message": "Tekoälyn merkkiä ei löytynyt"
   },
   "popup_headline_incomplete": {
     "message": "Tarkistus jäi kesken"
@@ -210,7 +210,7 @@
     "message": "DigitalSourceType: $1"
   },
   "popup_xmp_generator": {
-    "message": "Vihje luojasta: $1"
+    "message": "Luontityökalun vihje: $1"
   },
   "popup_xmp_not_detected": {
     "message": "Tällaista metadataa ei löytynyt."
@@ -270,6 +270,9 @@
     "message": "Tekoälyn merkkiä ei löytynyt. Se ei todista, että kuva on ihmisen tekemä."
   },
   "toast_interrupted": {
-    "message": "Tarkistus keskeytyi, yritä uudelleen."
+    "message": "Tarkistus keskeytyi. Yritä uudelleen."
+  },
+  "options_test_headline": {
+    "message": "Tarkista, että avain toimii"
   }
 }

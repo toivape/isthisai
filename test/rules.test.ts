@@ -2,10 +2,19 @@ import { describe, expect, test } from "vitest";
 import { randomUUID } from "node:crypto";
 import { join, sep } from "node:path";
 import { rmSync, writeFileSync } from "node:fs";
-import { localeParity, RULES, ruleViolations, scanRepo, type RuleId, type Violation } from "./rules";
+import {
+  i18nKeyUsage,
+  localeParity,
+  RULES,
+  ruleViolations,
+  scanRepo,
+  type PerFileRuleId,
+  type RuleId,
+  type Violation,
+} from "./rules";
 
 const CASES: {
-  rule: Exclude<RuleId, "locale-parity">;
+  rule: PerFileRuleId;
   bad: { path: string; content: string }[];
   clean: { path: string; content: string }[];
 }[] = [
@@ -210,6 +219,39 @@ describe("locale parity", () => {
   });
 });
 
+describe("i18n key usage", () => {
+  const locales = [
+    { path: "_locales/en/messages.json", content: '{"a":{"message":"A"},"b":{"message":"B"}}' },
+    { path: "_locales/fi/messages.json", content: '{"a":{"message":"A"},"b":{"message":"B"}}' },
+  ];
+
+  test("flags a data-i18n attribute whose key is in neither locale", () => {
+    const violations = i18nKeyUsage([
+      ...locales,
+      { path: "src/page.html", content: '<h1 data-i18n="a"></h1><p data-i18n="typo"></p>' },
+    ]);
+    expect(violations).toHaveLength(1);
+    expect(violations[0]?.detail).toContain("typo");
+  });
+
+  test("flags a literal message() call whose key is missing", () => {
+    const violations = i18nKeyUsage([...locales, { path: "src/page.ts", content: 'const t = message("b");\nconst u = message("missing");' }]);
+    expect(violations.map((v) => v.detail)).toEqual([expect.stringContaining("missing")]);
+  });
+
+  test("ignores dynamic keys and files outside source", () => {
+    const violations = i18nKeyUsage([
+      ...locales,
+      { path: "src/page.ts", content: 'const t = message(key, subs);\nconst s = "data-i18n=\\"whatever\\"";' },
+    ]);
+    expect(violations).toEqual([]);
+  });
+
+  test("accepts keys present in both locales", () => {
+    expect(i18nKeyUsage([...locales, { path: "src/page.ts", content: 'message("a"); message(\'b\');' }])).toEqual([]);
+  });
+});
+
 describe("repository scan", () => {
   test("picks up source files whatever compilable extension they use", () => {
     // Unique name: the probe must never collide with, or delete, a real file.
@@ -256,6 +298,7 @@ describe("repository scan", () => {
         "_locales/fi/messages.json",
         contentOf("_locales/fi/messages.json"),
       ),
+      ...i18nKeyUsage(files),
     ];
     const unexpected = violations.filter(
       (v) => !ALLOWED_EXCEPTIONS.some((e) => e.rule === v.rule && e.path === v.path),

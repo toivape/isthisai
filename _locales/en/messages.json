@@ -51,7 +51,7 @@
     "message": "No API key is saved, so nothing was uploaded."
   },
   "error_openai_invalid_key": {
-    "message": "The saved key cannot be used as a request header. Save it again."
+    "message": "The saved key is not valid. Save it again."
   },
   "error_openai_cancelled": {
     "message": "Upload cancelled."
@@ -271,5 +271,8 @@
   },
   "toast_interrupted": {
     "message": "Check interrupted, try again."
+  },
+  "options_test_headline": {
+    "message": "Check that the key works"
   }
 }
