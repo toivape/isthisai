@@ -446,6 +446,7 @@ An AI signal **with** a caveat (TÄ, but the popup must qualify it):
 44. M6: keyboard and screen-reader pass: Tab reaches the TÄ badge on a flagged image, Enter and Space open the popup, focus moves into the popup and returns to the badge when it closes with Esc or an outside click; the badge announces as a button, the popup as a dialog labelled by its headline, and the spinner and toast as status messages.
 45. M6: options and confirmation pages use the new shared stylesheet and stay readable in light and dark browser themes with a visible focus ring; the confirmation window opens with focus on Cancel so Enter does not upload; the options page shows the placeholder "Paste your key" / "Liitä avain tähän" and the new "Check that the key works" / "Tarkista, että avain toimii" heading instead of a duplicate "Test key".
 46. M6: switch Brave's language to Finnish and check every surface (options, confirmation window, result window, popup, toasts, menu item, error messages) shows Finnish text with no English leftovers.
+47. M7: in a fresh browser profile, unzip `isthisai-0.1.0.zip`, load the folder via Load unpacked, and check the extension appears with its icon and name, the options page opens from the toolbar icon, and a local check on `file://` works after enabling "Allow access to file URLs" (or on an `https://` page).
 
 ---
 
@@ -498,6 +499,7 @@ An AI signal **with** a caveat (TÄ, but the popup must qualify it):
 **M7. Packaging**
 - Production build, README (install from zip via Load unpacked, usage, privacy, limits: overlay images, hotlink-protected images, `file://` images need "Allow access to file URLs", compressed PNG XMP not read, OpenAI detects only OpenAI signals), version 0.1.0 zip. No store listing.
 - Accept: fresh-profile install works from the zip.
+- **Implemented 2026-12-29:** README expanded with install, usage, privacy/network, known limits (including the CDN-resized derivative caveat and compressed PNG XMP), development and packaging instructions; production build runs clean; release zip built from `dist/` as `isthisai-0.1.0.zip` (contents at zip root, `manifest.json` included). **Unverified in Brave:** §8 item 47 and the fresh-profile acceptance criterion.
 
 ---
 
