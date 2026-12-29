@@ -36,7 +36,7 @@
     "message": "Testaa avain"
   },
   "options_test_note": {
-    "message": "Lähettää OpenAIlle yhden mukana tulevan mallikuvan, ei koskaan omaa kuvaasi eikä tarkistamaasi kuvaa. Tarkistukset ovat tällä hetkellä maksuttomia, mutta käyttörajoja sovelletaan tiukasti."
+    "message": "Testaus lähettää OpenAIlle yhden laajennuksen mukana tulevan esimerkkikuvan, ei koskaan omaa kuvaasi eikä tarkistamaasi kuvaa. Tarkistukset ovat tällä hetkellä maksuttomia, mutta käyttörajoja sovelletaan tiukasti."
   },
   "options_test_sending": {
     "message": "Testataan avainta…"
@@ -45,7 +45,7 @@
     "message": "Avain toimii."
   },
   "options_privacy": {
-    "message": "Paikalliset tarkistukset (Content Credentials ja kuvan metadata) suoritetaan tällä koneella, eikä mitään lähetetä mihinkään. OpenAI-tarkistus suoritetaan vain, kun vahvistat sen erillisessä ikkunassa; se lähettää kyseisen kuvan OpenAIlle. OpenAI ilmoittaa, ettei lähetettyä sisältöä säilytetä ellei laki sitä vaadi, eikä sitä käytetä mallien kouluttamiseen. Tarkistukset ovat tällä hetkellä maksuttomia, mutta käyttörajoja sovelletaan tiukasti. Muita pyyntöjä ei tehdä."
+    "message": "Paikalliset tarkistukset (Content Credentials ja kuvan metadata) suoritetaan tällä koneella, eikä mitään lähetetä mihinkään. OpenAI-tarkistus suoritetaan vain, kun vahvistat sen erillisessä ikkunassa; se lähettää kyseisen kuvan OpenAIlle. OpenAI ilmoittaa, ettei lähetettyä sisältöä säilytetä ellei laki sitä vaadi, eikä sitä käytetä mallien kouluttamiseen. Muita pyyntöjä ei tehdä."
   },
   "error_openai_no_key": {
     "message": "API-avainta ei ole tallennettu, joten mitään ei lähetetty."

@@ -45,7 +45,7 @@
     "message": "The key works."
   },
   "options_privacy": {
-    "message": "Local checks (Content Credentials and image metadata) run on this machine and are never uploaded. An OpenAI check runs only after you confirm it in a separate window, which sends that image to OpenAI; OpenAI states that uploaded content is not stored unless legally required and is not used to train models. Checks are currently free, but rate limits are strict. No other requests are made."
+    "message": "Local checks (Content Credentials and image metadata) run on this machine and are never uploaded. An OpenAI check runs only after you confirm it in a separate window, which sends that image to OpenAI; OpenAI states that uploaded content is not stored unless legally required and is not used to train models. No other requests are made."
   },
   "error_openai_no_key": {
     "message": "No API key is saved, so nothing was uploaded."
