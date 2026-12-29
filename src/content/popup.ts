@@ -47,7 +47,7 @@ export function renderPopup(
   model: PopupModel,
   onOpenAi: (button: HTMLButtonElement) => void,
 ): PopupHandle {
-  const previousFocus = shadow.activeElement;
+  const previousFocus = shadow.activeElement ?? document.activeElement;
   const overlay = document.createElement("div");
   overlay.className = "isthisai-popup";
   overlay.setAttribute("role", "dialog");

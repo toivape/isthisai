@@ -273,6 +273,7 @@ export function ruleViolations(files: RepoFile[]): Violation[] {
   );
 }
 
+const I18N_SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs", ".html"]);
 const SOURCE_I18N_KEY_PATTERNS = [
   /data-i18n="([a-z0-9_]+)"/g,
   /\bmessage\(\s*["']([a-z0-9_]+)["']/g,
@@ -297,7 +298,7 @@ export function i18nKeyUsage(files: RepoFile[]): Violation[] {
   const violations: Violation[] = [];
   for (const file of files) {
     if (file.path.startsWith("_locales/")) continue;
-    if (!/\.(ts|tsx|html)$/.test(file.path)) continue;
+    if (!I18N_SOURCE_EXTENSIONS.has(extname(file.path).toLowerCase())) continue;
     for (const pattern of SOURCE_I18N_KEY_PATTERNS) {
       for (const match of file.content.matchAll(pattern)) {
         const key = match[1];

@@ -247,6 +247,11 @@ describe("i18n key usage", () => {
     expect(violations).toEqual([]);
   });
 
+  test("checks every supported script extension, not just .ts", () => {
+    const violations = i18nKeyUsage([...locales, { path: "src/probe.mts", content: 'message("missing");' }]);
+    expect(violations.map((v) => v.detail)).toEqual([expect.stringContaining("missing")]);
+  });
+
   test("accepts keys present in both locales", () => {
     expect(i18nKeyUsage([...locales, { path: "src/page.ts", content: 'message("a"); message(\'b\');' }])).toEqual([]);
   });
