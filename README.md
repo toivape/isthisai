@@ -1,8 +1,46 @@
 # Is this AI?
 
-A Manifest V3 browser extension for Brave/Chromium. On request (right-click an image → context menu), it checks the image for AI-provenance signals — Content Credentials (C2PA), XMP metadata, and (via a confirmed OpenAI API call) SynthID — and marks AI-generated images with a **TÄ** badge.
+A Manifest V3 browser extension for Brave/Chromium. On request (right-click an image → context menu), it checks the image for AI-provenance signals — Content Credentials (C2PA), XMP metadata, and (via a confirmed OpenAI API call) SynthID — and marks AI-generated images with a **TÄ** badge. UI in English and Finnish.
 
 Nothing is scanned automatically; every check starts from a user action. The full design, milestones and hard rules live in [PLAN.md](PLAN.md).
+
+## Install (v0.1.0)
+
+v0.1.0 is distributed as a zip only (no Web Store listing).
+
+1. Unzip `isthisai-0.1.0.zip` into a folder (the folder must contain `manifest.json`).
+2. Open `brave://extensions`, enable **Developer mode**, click **Load unpacked** and select that folder.
+3. Optional: to check local `file://` images, open the extension card in `brave://extensions` and enable **Allow access to file URLs**.
+
+## Usage
+
+1. Right-click an image and choose **Check for AI signals** (Finnish: **Tarkista tekoälyn merkit**).
+   - Local checks (Content Credentials and image metadata) run on your machine first. Nothing leaves the machine at this stage.
+   - **AI signal found:** the image gets a **TÄ** badge. Click the badge to see which signal matched. TÄ alone does not open the popup.
+   - **No AI signal found:** a toast and the popup explain that nothing was found. This does not prove the image is human-made.
+   - **Check incomplete:** the popup explains which check could not finish; no TÄ is shown.
+2. For an OpenAI check, save an API key in the extension's **options** page (toolbar icon or the extension card → details → extension options), then click **Check with OpenAI** in the popup.
+   - Every upload opens a separate confirmation window showing what will be sent; **Cancel** or closing the window uploads nothing.
+   - The OpenAI check detects only OpenAI's own signals (C2PA and SynthID).
+3. Results are cached for the browser session by image hash, so checking the same image twice does not upload it again.
+
+## Privacy and network
+
+- Local checks (C2PA and XMP) run entirely in the extension and never upload anything.
+- An image is sent to OpenAI only after you confirm it in the extension's confirmation window. That request goes to OpenAI's Content Provenance API (`https://api.openai.com/v1/content_provenance_checks`), which reports whether it detects OpenAI provenance signals. OpenAI states that uploaded content is not stored unless legally required and is not used to train models.
+- Checks are currently free but rate limits are strict; the confirmed request and the options page "Test key" button are the only OpenAI calls.
+- The API key is stored only in `chrome.storage.local` with access restricted to trusted extension contexts, is never shown again after saving, and is never sent to page scripts.
+- No analytics, tracking or other network requests. The extension fetches only the image you chose (its original bytes) and the OpenAI call you confirmed. C2PA remote manifest/OCSP fetches are disabled.
+
+## Known limits
+
+- **Overlay images:** on sites that place a transparent element over images (e.g. Instagram, Pinterest), right-clicking hits the overlay and the browser does not offer the image menu item. Workaround: open the image in its own tab and right-click there.
+- **Hotlink-protected or login-only images:** the image host may block the extension's download; a localized error toast is shown.
+- **CDN-resized images:** the page usually displays a resized derivative (e.g. `960px-…` or `?width=…`), not the original. Resizing strips metadata, so "No AI signal found" is weaker for such images; the extension does not add a resize hint to the popup.
+- **`file://` images:** need **Allow access to file URLs** on the extension card.
+- **Compressed PNG XMP:** metadata in compressed PNG text chunks is not read (JPEG, WebP, GIF and uncompressed PNG containers are).
+- **OpenAI detects only OpenAI signals:** a `not_detected` result proves nothing about other vendors' watermarks or metadata.
+- **Wording:** a result is "AI signal found" / "No AI signal found"; no signal does not prove the image is human-made.
 
 ## Setup
 
@@ -22,7 +60,14 @@ npm test           # Vitest unit tests (no network; test/live/ excluded)
 npm run test:live  # opt-in: hits the real OpenAI API, reads OPENAI_API_KEY from the environment
 ```
 
-CI runs `typecheck`, `test` and `build` on every pull request and on pushes to `main`.
+CI runs `lint`, `typecheck`, `test` and `build` on every pull request and on pushes to `main`.
+
+### Package the release zip
+
+```sh
+npm run build
+(cd dist && zip -r ../isthisai-0.1.0.zip .)
+```
 
 ## Mutation testing
 
@@ -44,7 +89,7 @@ locally or by hand: start the **Mutation testing** workflow from the GitHub Acti
 (pick a branch in the "Run workflow" dropdown); that job uploads the report as a
 `mutation-report` artifact.
 
-## Load in Brave
+## Load in Brave (development)
 
 1. `npm run build`
 2. `brave://extensions` → enable **Developer mode** → **Load unpacked** → select `dist/`
